@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Reescritor Profissional – Configurações</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 32px 20px; color: #1f2937; background: #f5f6fa; font-size: 14px; }
+    .card { max-width: 520px; margin: 0 auto 14px; background: #fff; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    h2 { font-size: 14px; margin: 0 0 10px; }
+    p.sub { margin: 0; color: #6b7280; font-size: 13px; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 13px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; font-family: inherit; }
+    textarea { min-height: 60px; resize: vertical; }
+    .hint { font-size: 12px; color: #6b7280; margin-top: 4px; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    button { padding: 7px 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 13px; }
+    button.primary { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    button.link { border: none; background: none; color: #4f46e5; padding: 0; }
+    .keybox { display: flex; align-items: center; gap: 10px; }
+    .keybox .masked { flex: 1; font-family: ui-monospace, Consolas, monospace; color: #374151; letter-spacing: 1px; }
+    .pill { font-size: 12px; padding: 3px 8px; border-radius: 10px; }
+    .pill.ok { background: #ecfdf5; color: #047857; }
+    .pill.missing { background: #fef2f2; color: #b91c1c; }
+    .edit { display: none; margin-top: 10px; }
+    .edit .line { display: flex; gap: 8px; }
+    .edit input { flex: 1; }
+    details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after { content: "▸"; color: #6b7280; transition: transform .15s; }
+    details[open] summary::after { transform: rotate(90deg); }
+    #status { font-size: 13px; margin-top: 10px; min-height: 18px; }
+    .ok { color: #047857; } .err { color: #b91c1c; }
+    a { color: #4f46e5; }
+    .saved { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 7px 14px; border-radius: 8px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .saved.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>✨ Reescritor Profissional</h1>
+    <p class="sub">Enquanto você digita, aparece o botão <b>Reescrever</b> ao lado do campo. Atalho: <b>Alt+Shift+R</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Chave do Gemini</h2>
+    <div class="keybox">
+      <span id="keyMasked" class="masked"></span>
+      <span id="keyPill" class="pill"></span>
+      <button id="changeKey" class="link">Alterar</button>
+    </div>
+    <div id="keyEdit" class="edit">
+      <div class="line">
+        <input id="apiKey" type="password" placeholder="Cole aqui sua chave" autocomplete="off" spellcheck="false">
+        <button id="saveKey" class="primary">Salvar</button>
+        <button id="cancelKey">Cancelar</button>
+      </div>
+      <div class="hint">Gere em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Fica guardada só neste navegador.</div>
+    </div>
+    <div id="status"></div>
+    <button id="test" style="margin-top:6px">Testar chave</button>
+    <button id="removeKey" class="link" style="margin-left:10px;color:#b91c1c">Remover chave</button>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Configurações avançadas</summary>
+      <div class="row">
+        <div>
+          <label for="tone">Tom padrão</label>
+          <select id="tone">
+            <option value="profissional">Profissional</option>
+            <option value="formal">Formal</option>
+            <option value="conciso">Conciso</option>
+            <option value="amigavel">Amigável</option>
+            <option value="persuasivo">Persuasivo</option>
+          </select>
+        </div>
+        <div>
+          <label for="language">Idioma da resposta</label>
+          <select id="language">
+            <option value="auto">Mesmo do texto</option>
+            <option value="português do Brasil">Português (BR)</option>
+            <option value="inglês">Inglês</option>
+            <option value="espanhol">Espanhol</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="model">Modelo</label>
+          <input id="model" list="models" placeholder="gemini-2.5-flash">
+          <datalist id="models">
+            <option value="gemini-2.5-flash">
+            <option value="gemini-2.5-flash-lite">
+            <option value="gemini-2.5-pro">
+          </datalist>
+        </div>
+        <div>
+          <label for="minChars">Mostrar botão a partir de</label>
+          <input id="minChars" type="number" min="1" max="500">
+          <div class="hint">caracteres digitados</div>
+        </div>
+      </div>
+      <label for="blockedSites">Não mostrar nestes sites</label>
+      <textarea id="blockedSites" placeholder="ex.: meubanco.com.br"></textarea>
+      <div class="hint">Um domínio por linha. Também dá para ligar/desligar por site no ícone da extensão.</div>
+    </details>
+  </div>
+
+  <div id="saved" class="saved">Salvo ✔</div>
+  <script src="options.js"></script>
+</body>
+</html>

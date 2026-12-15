@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Reescritor Profissional</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; width: 280px; color: #1f2937; font-size: 13px; }
+    header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; }
+    header img { width: 20px; height: 20px; }
+    header b { flex: 1; font-size: 14px; }
+    main { padding: 6px 14px 4px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f1f4; }
+    .row:last-child { border-bottom: none; }
+    .lbl small { display: block; color: #6b7280; font-size: 11px; margin-top: 2px; }
+    select { font-size: 12px; padding: 4px 6px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+    /* interruptor */
+    .sw { position: relative; width: 36px; height: 20px; flex: none; }
+    .sw input { opacity: 0; width: 0; height: 0; }
+    .sw span { position: absolute; inset: 0; background: #d1d5db; border-radius: 20px; cursor: pointer; transition: .15s; }
+    .sw span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: .15s; }
+    .sw input:checked + span { background: #4f46e5; }
+    .sw input:checked + span::before { transform: translateX(16px); }
+    .key { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 8px; font-size: 12px; margin: 8px 0 2px; }
+    .key.ok { background: #ecfdf5; color: #047857; }
+    .key.missing { background: #fef2f2; color: #b91c1c; }
+    footer { padding: 10px 14px 12px; }
+    footer button { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 12px; }
+    footer button:hover { background: #f9fafb; }
+    .hint { color: #6b7280; font-size: 11px; text-align: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <b>Reescritor</b>
+    <label class="sw" title="Ligar/desligar"><input id="enabled" type="checkbox"><span></span></label>
+  </header>
+  <main>
+    <div id="keyStatus" class="key"></div>
+    <div class="row">
+      <div class="lbl">Tom padrão</div>
+      <select id="tone">
+        <option value="profissional">Profissional</option>
+        <option value="formal">Formal</option>
+        <option value="conciso">Conciso</option>
+        <option value="amigavel">Amigável</option>
+        <option value="persuasivo">Persuasivo</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="lbl">Neste site<small id="siteName">—</small></div>
+      <label class="sw"><input id="siteOn" type="checkbox"><span></span></label>
+    </div>
+  </main>
+  <footer>
+    <button id="openOptions">⚙ Configurações</button>
+    <div class="hint">Atalho: Alt+Shift+R no campo de texto</div>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
